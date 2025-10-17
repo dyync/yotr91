@@ -47,10 +47,9 @@ VIDEO_URL = f'http://container_video:{os.getenv("VIDEO_PORT")}/generatevideo'
 VIP_URL = f'http://container_video:{os.getenv("VIDEO_PORT")}/generatevip'
 TR_URL = f'http://container_tr:{os.getenv("TR_PORT")}'
 
-
-FAVICON_DEFAULT = f'/usr/src/app/video/favicon.ico'
-IMAGE_DEFAULT = f'/usr/src/app/video/dragon.png'
-VIDEO_DEFAULT = f'/usr/src/app/video/napoli.mp4'
+DEFAULT_PROMPT = "What are some fun hobbies I can try that do not require a lot of equipment or money?"
+DEFAULT_IMAGE = f'/usr/src/app/video/dragon.png'
+DEFAULT_VIDEO = f'/usr/src/app/video/napoli.mp4'
 
 REQUEST_TIMEOUT = 300
 
@@ -86,7 +85,7 @@ SELECTED_XOO_OBJ = ''
 MEM_TOTAL = 0
 MEM_USED = 0
 MEM_FREE = 0
-PROMPT = "What are some fun hobbies I can try that do not require a lot of equipment or money?"
+
 SEARCH_INPUT_TS = 0
 SEARCH_INPUT_THRESHOLD = 10
 SEARCH_REQUEST_TIMEOUT = 3
@@ -1147,11 +1146,11 @@ def image_generate(image_model,image_prompt,image_device,image_compute_type):
                 if res_json["result_status"] == 200:
                     return f'{res_json["result_data"]["output_path"]}'
                 else: 
-                    return f'{IMAGE_DEFAULT}'
+                    return f'{DEFAULT_IMAGE}'
             else:
                 print('[image_generate] ERROR IMAGE SERVER DOWN!?')
                 logging.info('[image_generate] ERROR IMAGE SERVER DOWN!?')
-                return f'{IMAGE_DEFAULT}'
+                return f'{DEFAULT_IMAGE}'
 
     except Exception as e:
         return f'Error: {e}'
@@ -1236,13 +1235,13 @@ def video_input_generate(video_input_toggle,video_input_prompt,video_input_uploa
                     else: 
                         print(f'[video_input_generate] == == 333')
                         logging.info(f'[video_input_generate] == == 333')
-                        return f'{IMAGE_DEFAULT}',f'{IMAGE_DEFAULT}'
+                        return f'{DEFAULT_IMAGE}',f'{DEFAULT_IMAGE}'
                 else:
                     print(f'[video_input_generate] == == 444')
                     logging.info(f'[video_input_generate] == == 444')
                     print('[video_input_generate] ERROR IMAGE SERVER DOWN!?')
                     logging.info('[video_input_generate] ERROR IMAGE SERVER DOWN!?')
-                    return f'{IMAGE_DEFAULT}',f'{IMAGE_DEFAULT}'
+                    return f'{DEFAULT_IMAGE}',f'{DEFAULT_IMAGE}'
 
 
 
@@ -1366,11 +1365,11 @@ def video_generate(video_image,video_input_prompt,video_model,video_device,video
                 else: 
                     print(f'[video_generate] >> result_status !=!= 200 ... {res_json["result_status"]}')
                     logging.info(f'[video_generate] >> result_status !=!= 200 ... {res_json["result_status"]}') 
-                    return f'{VIDEO_DEFAULT}',f'{VIDEO_DEFAULT}'
+                    return f'{DEFAULT_VIDEO}',f'{DEFAULT_VIDEO}'
             else:
                 print('[video_generate] ERROR IMAGE SERVER DOWN no result_status !?')
                 logging.info('[video_generate] ERROR IMAGE SERVER DOWN!? no result_status')
-                return f'{VIDEO_DEFAULT}',f'{VIDEO_DEFAULT}'
+                return f'{DEFAULT_VIDEO}',f'{DEFAULT_VIDEO}'
 
     except Exception as e:
         return f'Error: {e}',f'Error: {e}'
@@ -1893,7 +1892,7 @@ def toggle_vllm_load_create(vllm_list):
     )
 
 # def toggle_vllm_prompt(vllm_list_prompt):
-#     global PROMPT
+#     global DEFAULT_PROMPT
 #     PROMPT = 'asdasdasdasdasdasdasd'
 #     return gr.Textbox(value="9999")   
     # if "Create New" in vllm_list_prompt:
@@ -2618,7 +2617,7 @@ def create_app():
                 with gr.Row(visible=False) as row_vllm_prompt_output:
                     output_prompt = gr.Textbox(label="Prompt Output", lines=4, show_label=False)
                 with gr.Row() as row_vllm_prompt_input:
-                    input_prompt = gr.Textbox(placeholder='A famous quote', value='A famous quote', label="Prompt", show_label=True, visible=True)
+                    input_prompt = gr.Textbox(placeholder=f'{DEFAULT_PROMPT}', value=f'{DEFAULT_PROMPT}', label="Prompt", show_label=True, visible=True)
                 with gr.Row() as vllm_prompt:
                     btn_prompt = gr.Button("PROMPT", variant="primary")
                 with gr.Row(visible=True) as row_vllm_prompt:
@@ -2657,7 +2656,7 @@ def create_app():
                         
             with gr.TabItem("Image", id=2):
                 with gr.Row(visible=False) as row_image_out:
-                    image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False)
+                    image_output = gr.Image(value=f'{DEFAULT_IMAGE}', label="Image", show_label=False)
                 with gr.Row(visible=True) as row_image_prompt:
                     image_prompt = gr.Textbox(placeholder=f'80s sports car cruising down a scenic coastal highway at sunset shot on Kodak Ektar 100', value=f'80s sports car cruising down a scenic coastal highway at sunset shot on Kodak Ektar 100', label="Prompt", show_label=True, visible=True, lines=4)
                 with gr.Row() as row_image_generate:
@@ -2674,9 +2673,9 @@ def create_app():
             with gr.TabItem("Video", id=3):
 
 
-                video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False, visible=False)
+                video_output = gr.Video(value=f'{DEFAULT_VIDEO}', label="Video", show_label=False, visible=False)
                 video_output_path = gr.Textbox(visible=False)
-                video_image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False, type="filepath", visible=False)
+                video_image_output = gr.Image(value=f'{DEFAULT_IMAGE}', label="Image", show_label=False, type="filepath", visible=False)
                 video_image_output_path = gr.Textbox(visible=False)
 
 
